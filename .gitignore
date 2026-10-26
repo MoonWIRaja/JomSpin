@@ -1,0 +1,33 @@
+# Local AI MemoryCore & Setup files
+.Mcore/
+AGENTS.md
+setup-guide.md
+setup-wizard.md
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Next.js build outputs (embedded copy is generated during build)
+frontend/.next/
+frontend/out/
+backend/ui/
+
+# Local SQLite databases & runtime temp files
+*.db
+*.db-shm
+*.db-wal
+.tmp*
+
+# Compiled release binaries & installers (published via GitHub Releases)
+dist/
+*.exe
+*.dmg
+*.deb
+*.syso
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

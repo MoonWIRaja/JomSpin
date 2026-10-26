@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCC68A"/>
+      <stop offset="100%" stop-color="#E59843"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E6FD9"/>
+      <stop offset="100%" stop-color="#051329"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Neo-Brutalist Hard Offset Shadow -->
+  <rect x="46" y="46" width="436" height="436" rx="96" fill="#051329"/>
+
+  <!-- Main Warm Amber / Peach Soft-Morphic Tile -->
+  <rect x="28" y="28" width="436" height="436" rx="96" fill="url(#amberGrad)" stroke="#051329" stroke-width="22"/>
+
+  <!-- Soft Inner Bevel -->
+  <rect x="52" y="52" width="388" height="388" rx="76" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+
+  <!-- Inner Navy / Royal Blue Frame Shadow + Frame -->
+  <rect x="86" y="108" width="336" height="292" rx="54" fill="#051329"/>
+  <rect x="78" y="100" width="336" height="292" rx="54" fill="url(#navyGrad)" stroke="#051329" stroke-width="18"/>
+
+  <!-- Crisp Vintage Parchment Display Well -->
+  <rect x="110" y="132" width="272" height="228" rx="36" fill="#FDF6EA" stroke="#051329" stroke-width="14"/>
+
+  <!-- Bold Geometric "JS" Monogram Drop Shadow -->
+  <path d="M148 176 H224 M206 176 V298 Q206 332 172 332 Q142 332 136 304 M360 178 H286 Q272 178 272 228 Q272 252 356 268 Q356 330 342 330 H268"
+        transform="translate(-5,-5)"
+        fill="none" stroke="#FCC68A" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Bold Geometric "JS" Monogram Foreground -->
+  <path d="M148 176 H224 M206 176 V298 Q206 332 172 332 Q142 332 136 304 M360 178 H286 Q272 178 272 228 Q272 252 356 268 Q356 330 342 330 H268"
+        fill="none" stroke="#5A3821" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
