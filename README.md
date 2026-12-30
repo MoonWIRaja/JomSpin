@@ -2,17 +2,17 @@
 
 <img src="docs/assets/logo.svg" alt="JomSpin Logo" width="110" height="110" />
 
-# JomSpin `v1.6.1`
+# JomSpin `v1.6.2`
 
 **Native Desktop Lucky Draw & Slot-Wheel System**  
-*Warm Vintage Poster & Neo-Brutalist Edition — Powered by Go, Win32 WebView2, Next.js 16 & SQLite*
+*Edisi Biasa (Vintage Poster) & Special Edition (Travel Journal) — Powered by Go, Win32 WebView2, Next.js 16 & SQLite*
 
-[![Latest Release](https://img.shields.io/badge/Release-v1.6.1-FCC68A?style=for-the-badge&logo=github&logoColor=2B180A&labelColor=2B180A)](https://github.com/MoonWIRaja/JomSpin/releases/tag/v1.6.1)
+[![Latest Release](https://img.shields.io/badge/Release-v1.6.2-FCC68A?style=for-the-badge&logo=github&logoColor=2B180A&labelColor=2B180A)](https://github.com/MoonWIRaja/JomSpin/releases/tag/v1.6.2)
 [![Live Showcase Web](https://img.shields.io/badge/Live_Showcase-Scroll--Craft_Web-0072BC?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=2B180A)](https://moonwiraja.github.io/JomSpin/)
 [![Platform](https://img.shields.io/badge/OS-Windows_%7C_macOS_%7C_Linux-5A3821?style=for-the-badge&labelColor=2B180A)](https://github.com/MoonWIRaja/JomSpin/releases/latest)
 [![Backend](https://img.shields.io/badge/Engine-Go_1.26_%2B_SQLite-E59843?style=for-the-badge&logo=go&logoColor=2B180A&labelColor=2B180A)](#architecture--tech-stack)
 
-[**🌐 Open Interactive Web Showcase**](https://moonwiraja.github.io/JomSpin/) · [**⬇️ Download Installers (`v1.6.1`)**](https://github.com/MoonWIRaja/JomSpin/releases/tag/v1.6.1) · [**📖 How to Use**](#-how-to-use-panduan-penggunaan) · [**🛠️ Build from Source**](#️-building-from-source)
+[**🌐 Open Interactive Web Showcase**](https://moonwiraja.github.io/JomSpin/) · [**⬇️ Download Installers (`v1.6.2`)**](https://github.com/MoonWIRaja/JomSpin/releases/tag/v1.6.2) · [**📖 How to Use**](#-how-to-use-panduan-penggunaan) · [**🛠️ Build from Source**](#️-building-from-source)
 
 </div>
 
@@ -20,26 +20,43 @@
 
 ## 🎬 Live Application Walkthrough (Video & Preview)
 
-> **Tonton JomSpin `v1.6.1` Beraksi:** Daripada menambah senarai nama peserta secara pukal (*Bulk Add*), memutar roda slot 49-langkah dengan fizik nyahpecutan, pengumuman pemenang bersama letusan konfeti, hinggalah ke sejarah pusingan (*Winners*) dan tetapan (*Settings*).
+> **Tonton JomSpin `v1.6.2` Beraksi:** Daripada menambah senarai nama peserta secara pukal (*Bulk Add*), memutar roda slot 49-langkah dengan fizik nyahpecutan, pengumuman pemenang bersama letusan konfeti, hinggalah ke sejarah pusingan (*Winners*) dan tetapan (*Settings*).
 
 <div align="center">
   <a href="docs/assets/demo.mp4">
-    <img src="docs/assets/demo.gif" alt="JomSpin v1.6.1 Live Walkthrough Demo" width="100%" />
+    <img src="docs/assets/demo.gif" alt="JomSpin v1.6.2 Live Walkthrough Demo" width="100%" />
   </a>
   <p><em>Klik animasi di atas untuk membuka video penuh <a href="docs/assets/demo.mp4"><code>docs/assets/demo.mp4</code></a> atau layari <a href="https://moonwiraja.github.io/JomSpin/">Laman Web Interaktif JomSpin</a> untuk mengawal video mengikut skrol (Scroll-Scrubbing).</em></p>
 </div>
 
 ---
 
-## ⬇️ Direct Downloads — GitHub Releases (`v1.6.1`)
+## ⬇️ Direct Downloads — GitHub Releases (`v1.6.2`)
 
-Semua pemasang (*installers*) rasmi tersedia di halaman [**GitHub Releases `v1.6.1`**](https://github.com/MoonWIRaja/JomSpin/releases/tag/v1.6.1). Aplikasi berjalan secara **100% luar talian (*offline-first*)** tanpa memerlukan pelayar web luaran atau sambungan internet.
+Semua pemasang (*installers*) rasmi tersedia di halaman [**GitHub Releases `v1.6.2`**](https://github.com/MoonWIRaja/JomSpin/releases/tag/v1.6.2). Aplikasi berjalan secara **100% luar talian (*offline-first*)** tanpa memerlukan pelayar web luaran atau sambungan internet.
 
-| Platform | Fail Pemasang (Installer) | Jenis Binaan | Pautan Muat Turun Terus |
-| :--- | :--- | :--- | :--- |
-| **🪟 Windows (x64)** | `JomSpin_1.6.1_x64-setup.exe` | **NSIS Native Setup Wizard** + Win32 WebView2 Desktop Window + Pintasan Desktop/Start Menu | [**⬇️ Muat Turun `.exe` (4.65 MB)**](https://github.com/MoonWIRaja/JomSpin/releases/download/v1.6.1/JomSpin_1.6.1_x64-setup.exe) |
-| **🍎 macOS (Universal)** | `JomSpin_1.6.1_universal.dmg` | **Universal Disk Image (`.dmg`)** menyokong cip Apple Silicon (`arm64`) & Intel (`x86_64`) | [**⬇️ Muat Turun `.dmg`**](https://github.com/MoonWIRaja/JomSpin/releases/download/v1.6.1/JomSpin_1.6.1_universal.dmg) |
-| **🐧 Linux (AMD64)** | `JomSpin_1.6.1_amd64.deb` | **Pakej Debian/Ubuntu (`.deb`)** dengan binari `/usr/bin/jomspin` & kemasukan menu aplikasi | [**⬇️ Muat Turun `.deb`**](https://github.com/MoonWIRaja/JomSpin/releases/download/v1.6.1/JomSpin_1.6.1_amd64.deb) |
+### Edisi Biasa (Vintage Poster)
+
+| Platform | Muat Turun | Saiz |
+| :--- | :--- | :--- |
+| **🪟 Windows (x64)** | [**⬇️ `JomSpin_1.6.2_x64-setup.exe`**](https://github.com/MoonWIRaja/JomSpin/releases/download/v1.6.2/JomSpin_1.6.2_x64-setup.exe) | 4.7 MB |
+| **🍎 macOS (Apple Silicon & Intel)** | [**⬇️ `JomSpin_1.6.2_universal.dmg`**](https://github.com/MoonWIRaja/JomSpin/releases/download/v1.6.2/JomSpin_1.6.2_universal.dmg) | 12.0 MB |
+| **🐧 Linux (Debian/Ubuntu)** | [**⬇️ `JomSpin_1.6.2_amd64.deb`**](https://github.com/MoonWIRaja/JomSpin/releases/download/v1.6.2/JomSpin_1.6.2_amd64.deb) | 5.8 MB |
+
+### Special Edition (Travel Journal)
+
+Kod sumber: cabang [`special-edition`](https://github.com/MoonWIRaja/JomSpin/tree/special-edition)
+
+<img src="docs/assets/se-03-winner-confetti.png" alt="JomSpin Special Edition" width="100%" />
+
+| Platform | Muat Turun | Saiz |
+| :--- | :--- | :--- |
+| **🪟 Windows (x64)** | [**⬇️ `JomSpin_SE_x64-setup.exe`**](https://github.com/MoonWIRaja/JomSpin/releases/download/v1.6.2/JomSpin_SE_x64-setup.exe) | 4.9 MB |
+| **🍎 macOS (Apple Silicon & Intel)** | [**⬇️ `JomSpin_SE_universal.dmg`**](https://github.com/MoonWIRaja/JomSpin/releases/download/v1.6.2/JomSpin_SE_universal.dmg) | 12.4 MB |
+| **🐧 Linux (Debian/Ubuntu)** | [**⬇️ `JomSpin_SE_amd64.deb`**](https://github.com/MoonWIRaja/JomSpin/releases/download/v1.6.2/JomSpin_SE_amd64.deb) | 6.0 MB |
+
+> Pasang satu edisi pada satu masa. Bila tukar edisi, aplikasi lama diganti tetapi senarai nama dan pemenang kekal.
+> Di macOS, seret JomSpin ke Applications. Kalau disekat kali pertama, benarkan di **System Settings → Privacy & Security**.
 
 ---
 
@@ -50,7 +67,7 @@ Semua pemasang (*installers*) rasmi tersedia di halaman [**GitHub Releases `v1.6
    - Menyokong mod **Skrin Penuh Asli (Native Win32 Full Screen)** untuk tayangan projektor atau skrin LED dewan acara.
 2. **🎰 Fizik Roda Slot 49-Langkah & Keadilan Kriptografi (`crypto/rand`)**
    - Setiap pusingan memilih pemenang secara adil di bahagian *backend* menggunakan penjana nombor rawak kriptografi Go (`crypto/rand`).
-   - Animasi slot 3-baris (*atas, tengah, bawah*) dengan warna *Royal Blue* (`#0072BC`), lengkung nyahpecutan 4-fasa yang lancar tanpa gegaran (*zero-jitter*), dan kesan bunyi mekanikal Web Audio API.
+   - Animasi slot 3-baris (*atas, tengah, bawah*) dengan warna *Royal Blue* (`#0072BC`), lengkung nyahpecutan 4-fasa yang lancar tanpa gegaran (*zero-jitter*), dan bunyi gendang yang memuncak tepat pada nama pemenang.
 3. **🎉 Sambutan Pemenang & Pengasingan Automatik**
    - Sebaik sahaja roda berhenti pada nama pemenang, konfeti pelbagai arah dan muzik kemenangan dimainkan secara automatik.
    - Pemenang terus ditandakan sebagai **DRAWN OUT** di dalam pangkalan data SQLite supaya tidak terpilih dua kali.
@@ -64,7 +81,7 @@ Semua pemasang (*installers*) rasmi tersedia di halaman [**GitHub Releases `v1.6
 
 ## 📖 How to Use (Panduan Penggunaan Lengkap)
 
-Berikut adalah panduan langkah demi langkah menggunakan setiap skrin di dalam **JomSpin `v1.6.1`**:
+Berikut adalah panduan langkah demi langkah menggunakan setiap skrin di dalam **JomSpin `v1.6.2`**:
 
 ### 1. Pentas Utama (Main Spin Stage)
 Apabila aplikasi dibuka, anda akan berada di pentas utama yang memaparkan tiga kad pembilang (**TOTAL NAMES**, **REMAINING**, **DRAWN OUT**) serta tetingkap mesin slot 3-baris di bahagian tengah.
@@ -139,7 +156,7 @@ Repositori ini turut menyertakan laman web pameran interaktif di dalam folder [`
 
 ```mermaid
 flowchart LR
-    subgraph Desktop["Native OS Window (JomSpin v1.6.1)"]
+    subgraph Desktop["Native OS Window (JomSpin v1.6.2)"]
         WV["Win32 WebView2 / Native Window"]
         UI["Next.js 16 React 19 UI (Static Export)"]
         AUDIO["Web Audio API Synth + Canvas Confetti"]
@@ -192,9 +209,9 @@ go run gen_syso.go
 go run build_installers.go
 ```
 Semua fail pemasang yang siap dibina akan berada di dalam folder `dist/`:
-- `dist/JomSpin_1.6.1_x64-setup.exe`
-- `dist/JomSpin_1.6.1_universal.dmg`
-- `dist/JomSpin_1.6.1_amd64.deb`
+- `dist/JomSpin_1.6.2_x64-setup.exe`
+- `dist/JomSpin_1.6.2_universal.dmg`
+- `dist/JomSpin_1.6.2_amd64.deb`
 
 ---
 

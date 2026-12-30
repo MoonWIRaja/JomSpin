@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Breakpoints follow the scaled layout width (set in layout.tsx), not the raw
+   screen width, so every screen gets the arrangement that fits it. */
+@custom-variant sm (html[data-sm] &);
+@custom-variant lg (html[data-lg] &);
+
 :root {
   --bg-cream: #FDF6EA;
   --bg-cream-card: #FFFBF4;
@@ -134,3 +139,41 @@ textarea {
     radial-gradient(#D9BC96 1.15px, transparent 1.15px);
   background-size: 100% 100%, 100% 100%, 26px 26px;
 }
+
+/* ============================================================================
+   ONE DESIGN, EVERY SCREEN
+   --ui is the scale chosen in layout.tsx. The whole page is enlarged or reduced
+   together, so it looks the same on a small laptop, a TV or a 4K projector.
+   ============================================================================ */
+.ui-scale { zoom: var(--ui, 1); }
+
+.app-shell { min-height: calc(100dvh / var(--ui, 1)); }
+
+html[data-fit] .app-shell {
+  height: calc(100dvh / var(--ui, 1));
+  overflow: hidden;
+}
+
+/* --n is the number of letters: long text shrinks to the space it has. */
+.event-title {
+  font-size: clamp(1.25rem, calc(92cqw / (var(--n) * 0.58)), 3rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+html[data-sm] .event-title { font-size: clamp(2rem, calc(92cqw / (var(--n) * 0.58)), 3.75rem); }
+html[data-lg] .event-title { font-size: clamp(2.25rem, calc(92cqw / (var(--n) * 0.58)), 4.5rem); }
+
+.neo-morph-well > div:has(> .reel-name) { container-type: inline-size; }
+
+.reel-name {
+  --size: 1.5rem;
+  /* Up to two balanced lines on a phone, one line on wider screens */
+  font-size: clamp(0.8rem, calc(100cqw / ((var(--n) / 2 + 4) * 0.6)), var(--size));
+  line-height: 1.08;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+html[data-sm] .reel-name { --size: 1.875rem; font-size: clamp(1.25rem, calc(100cqw / (var(--n) * 0.58)), var(--size)); }
+html[data-lg] .reel-name { --size: 2.25rem; }
+html[data-sm] .reel-name-lg { --size: 2.25rem; }
+html[data-lg] .reel-name-lg { --size: 3rem; }

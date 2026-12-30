@@ -68,8 +68,9 @@ func TestJomSpinFullLifecycle(t *testing.T) {
 			t.Fatalf("winner %s (id=%d) was drawn twice!", sp.Winner.Name, sp.Winner.ID)
 		}
 		seenWinners[sp.Winner.ID] = true
-		if len(sp.ReelNames) != 36 || sp.ReelNames[len(sp.ReelNames)-1] != sp.Winner.Name {
-			t.Fatalf("expected 36 reel items ending with winner, got %v", sp.ReelNames)
+		// The last item is only the name peeking out below the winner
+		if len(sp.ReelNames) != 49 || sp.ReelNames[47] != sp.Winner.Name {
+			t.Fatalf("expected 49 reel items with the winner at index 47, got %v", sp.ReelNames)
 		}
 		if sp.State.RemainingCount != 4-round || sp.State.DrawnCount != round {
 			t.Fatalf("unexpected counts after round %d: %+v", round, sp.State)

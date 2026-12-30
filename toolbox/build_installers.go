@@ -1,8 +1,8 @@
 // toolbox/build_installers.go
-// Builds clean JomSpin v1.6.1 cross-platform installers in dist/:
-// 1. Windows NSIS Setup: dist/JomSpin_1.6.1_x64-setup.exe
-// 2. macOS Disk Image:   dist/JomSpin_1.6.1_universal.dmg (with .VolumeIcon.icns + JomSpin.app/Contents/Resources/logo.icns)
-// 3. Linux Debian:       dist/JomSpin_1.6.1_amd64.deb (with multi-size hicolor icons + postinst gtk-update-icon-cache)
+// Builds clean JomSpin v1.6.2 cross-platform installers in dist/:
+// 1. Windows NSIS Setup: dist/JomSpin_1.6.2_x64-setup.exe
+// 2. macOS Disk Image:   dist/JomSpin_1.6.2_universal.dmg (with .VolumeIcon.icns + JomSpin.app/Contents/Resources/logo.icns)
+// 3. Linux Debian:       dist/JomSpin_1.6.2_amd64.deb (with multi-size hicolor icons + postinst gtk-update-icon-cache)
 package main
 
 import (
@@ -15,6 +15,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 
@@ -115,7 +116,7 @@ exit 0
 `
 
 	controlContent := fmt.Sprintf(`Package: jomspin
-Version: 1.6.1
+Version: 1.6.2
 Section: utils
 Priority: optional
 Architecture: amd64
@@ -250,9 +251,9 @@ func buildMacOSDMG(dmgPath string, darwinArm64Path string, darwinAmd64Path strin
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.6.1</string>
+	<string>1.6.2</string>
 	<key>CFBundleVersion</key>
-	<string>1.6.1</string>
+	<string>1.6.2</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>11.0</string>
 	<key>NSHighResolutionCapable</key>
@@ -274,16 +275,20 @@ fi
 	installCommand := `#!/usr/bin/env bash
 set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"
-echo "Installing JomSpin.app (v1.6.1) to /Applications..."
+echo "Installing JomSpin.app (v1.6.2) to /Applications..."
 rm -rf "/Applications/JomSpin.app"
 cp -R "$DIR/JomSpin.app" "/Applications/JomSpin.app"
 chmod +x "/Applications/JomSpin.app/Contents/MacOS/JomSpin"
 chmod +x "/Applications/JomSpin.app/Contents/MacOS/JomSpin-arm64"
 chmod +x "/Applications/JomSpin.app/Contents/MacOS/JomSpin-amd64"
 xattr -cr "/Applications/JomSpin.app" 2>/dev/null || true
-echo "JomSpin v1.6.1 installed in /Applications/JomSpin.app! Opening now..."
+echo "JomSpin v1.6.2 installed in /Applications/JomSpin.app! Opening now..."
 open "/Applications/JomSpin.app"
 `
+
+	if runtime.GOOS == "darwin" {
+		return buildNativeDMG(dmgPath, darwinArm64Path, darwinAmd64Path, icnsData, infoPlist, installCommand)
+	}
 
 	writer, err := iso9660.NewWriter()
 	if err != nil {
@@ -327,6 +332,39 @@ open "/Applications/JomSpin.app"
 	return writer.WriteTo(outFile, "JomSpin")
 }
 
+// buildNativeDMG uses Apple's own tools: one universal binary, a signed bundle
+// (ad-hoc, not notarised) and an Applications shortcut to drag the app onto.
+func buildNativeDMG(dmgPath, arm64Path, amd64Path string, icns []byte, infoPlist, installCommand string) error {
+	root, err := os.MkdirTemp("", "jomspin-dmg-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(root)
+
+	app := filepath.Join(root, "JomSpin.app")
+	binary := filepath.Join(app, "Contents", "MacOS", "JomSpin")
+	must(os.MkdirAll(filepath.Dir(binary), 0755))
+	must(os.MkdirAll(filepath.Join(app, "Contents", "Resources"), 0755))
+	must(os.WriteFile(filepath.Join(app, "Contents", "Info.plist"), []byte(infoPlist), 0644))
+	must(os.WriteFile(filepath.Join(app, "Contents", "Resources", "logo.icns"), icns, 0644))
+	runCmd(nil, ".", "lipo", "-create", "-output", binary, arm64Path, amd64Path)
+	must(os.Chmod(binary, 0755))
+	runCmd(nil, ".", "codesign", "--force", "--sign", "-", app)
+
+	// The binary is universal here, so there are no per-chip files to chmod
+	var lines []string
+	for _, line := range strings.Split(installCommand, "\n") {
+		if !strings.Contains(line, "JomSpin-arm64") && !strings.Contains(line, "JomSpin-amd64") {
+			lines = append(lines, line)
+		}
+	}
+	must(os.WriteFile(filepath.Join(root, "Install-JomSpin.command"), []byte(strings.Join(lines, "\n")), 0755))
+	must(os.WriteFile(filepath.Join(root, ".VolumeIcon.icns"), icns, 0644))
+	must(os.Symlink("/Applications", filepath.Join(root, "Applications")))
+	runCmd(nil, ".", "hdiutil", "create", "-quiet", "-ov", "-volname", "JomSpin", "-srcfolder", root, "-format", "UDZO", dmgPath)
+	return nil
+}
+
 // Keep unused image import referenced
 var _ image.Image
 
@@ -340,8 +378,8 @@ func main() {
 	_ = os.RemoveAll("../backend/ui")
 	must(copyDir("../frontend/out", "../backend/ui"))
 
-	// 2. Compile temporary Windows binary with embedded icon, then build NSIS Setup v1.6.1 and remove temporary binary
-	fmt.Println("2. Compiling Windows x64 binary & building NSIS Setup Wizard (dist/JomSpin_1.6.1_x64-setup.exe)...")
+	// 2. Compile temporary Windows binary with embedded icon, then build NSIS Setup v1.6.2 and remove temporary binary
+	fmt.Println("2. Compiling Windows x64 binary & building NSIS Setup Wizard (dist/JomSpin_1.6.2_x64-setup.exe)...")
 	winBin := filepath.Join("..", "dist", "JomSpin.exe")
 	runCmd(
 		map[string]string{"GOOS": "windows", "GOARCH": "amd64", "CGO_ENABLED": "0"},
@@ -349,12 +387,25 @@ func main() {
 		"go", "build", "-ldflags=-s -w -H=windowsgui", "-o", winBin, ".",
 	)
 
+	// Windows uses Tauri's NSIS copy. macOS and Linux use makensis from PATH, with
+	// NSIS_PLUGINS_DIR pointing at the folder that holds nsis_tauri_utils.dll.
 	makensis := filepath.Join(os.Getenv("LOCALAPPDATA"), "tauri", "NSIS", "makensis.exe")
-	runCmd(nil, "nsis", makensis, "installer.nsi")
+	if runtime.GOOS != "windows" {
+		makensis = "makensis"
+	}
+	nsisArgs := []string{"installer.nsi"}
+	if dir := os.Getenv("NSIS_PLUGINS_DIR"); dir != "" {
+		nsisArgs = []string{"-DADDITIONALPLUGINSPATH=" + dir, "installer.nsi"}
+	}
+	var nsisEnv map[string]string
+	if runtime.GOOS != "windows" {
+		nsisEnv = map[string]string{"LC_ALL": "en_US.UTF-8"} // makensis crashes without a UTF-8 locale
+	}
+	runCmd(nsisEnv, "nsis", makensis, nsisArgs...)
 	_ = os.Remove(winBin)
 
 	// 3. Compile macOS Universal Binaries & package macOS .dmg Disk Image (with native .icns icon)
-	fmt.Println("3. Building macOS Universal Disk Image (dist/JomSpin_1.6.1_universal.dmg)...")
+	fmt.Println("3. Building macOS Universal Disk Image (dist/JomSpin_1.6.2_universal.dmg)...")
 	macArmBin := filepath.Join("..", "dist", ".tmp-darwin-arm64")
 	macAmdBin := filepath.Join("..", "dist", ".tmp-darwin-amd64")
 	runCmd(
@@ -368,7 +419,7 @@ func main() {
 		"go", "build", "-ldflags=-s -w", "-o", macAmdBin, ".",
 	)
 	must(buildMacOSDMG(
-		filepath.Join("..", "dist", "JomSpin_1.6.1_universal.dmg"),
+		filepath.Join("..", "dist", "JomSpin_1.6.2_universal.dmg"),
 		macArmBin,
 		macAmdBin,
 		"logo.icns",
@@ -376,8 +427,8 @@ func main() {
 	_ = os.Remove(macArmBin)
 	_ = os.Remove(macAmdBin)
 
-	// 4. Compile Linux x64 Binary & package .deb installer v1.6.1
-	fmt.Println("4. Building Linux Debian Installer (dist/JomSpin_1.6.1_amd64.deb)...")
+	// 4. Compile Linux x64 Binary & package .deb installer v1.6.2
+	fmt.Println("4. Building Linux Debian Installer (dist/JomSpin_1.6.2_amd64.deb)...")
 	linuxBin := filepath.Join("..", "dist", ".tmp-linux-amd64")
 	runCmd(
 		map[string]string{"GOOS": "linux", "GOARCH": "amd64", "CGO_ENABLED": "0"},
@@ -385,12 +436,12 @@ func main() {
 		"go", "build", "-ldflags=-s -w", "-o", linuxBin, ".",
 	)
 	must(buildDebPackage(
-		filepath.Join("..", "dist", "JomSpin_1.6.1_amd64.deb"),
+		filepath.Join("..", "dist", "JomSpin_1.6.2_amd64.deb"),
 		linuxBin,
 		"logo.png",
 		"logo.svg",
 	))
 	_ = os.Remove(linuxBin)
 
-	fmt.Println("Done! Clean v1.6.1 installers in dist/:")
+	fmt.Println("Done! Clean v1.6.2 installers in dist/:")
 }

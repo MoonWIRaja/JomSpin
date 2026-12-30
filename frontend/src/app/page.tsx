@@ -24,6 +24,7 @@ import {
   CornersOut,
   CornersIn,
 } from "@phosphor-icons/react";
+import { createSoundEngine, getReelTimes } from "./sound";
 
 interface Participant {
   id: number;
@@ -59,58 +60,16 @@ interface SpinResponse {
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
-function createSoundEngine() {
-  let ctx: AudioContext | null = null;
-  const getCtx = () => {
-    if (typeof window === "undefined") return null;
-    if (!ctx) {
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext })
-          .webkitAudioContext;
-      if (AudioCtx) ctx = new AudioCtx();
-    }
-    if (ctx && ctx.state === "suspended") {
-      ctx.resume().catch(() => {});
-    }
-    return ctx;
-  };
+// The backend always sends 49 reel names with the winner second from the end
+const REEL_STEPS = 47;
 
+/** Lets long names shrink (or take two lines) instead of being cut off. */
+const nameLength = (name: string) => {
+  const capitals = name.match(/\p{Lu}/gu)?.length ?? 0; // capitals are wider
   return {
-    playTick(pitchFactor = 1) {
-      const c = getCtx();
-      if (!c) return;
-      const osc = c.createOscillator();
-      const gain = c.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(340 + pitchFactor * 260, c.currentTime);
-      gain.gain.setValueAtTime(0.06, c.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.038);
-      osc.connect(gain);
-      gain.connect(c.destination);
-      osc.start();
-      osc.stop(c.currentTime + 0.04);
-    },
-    playWinFanfare() {
-      const c = getCtx();
-      if (!c) return;
-      const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((freq, i) => {
-        const osc = c.createOscillator();
-        const gain = c.createGain();
-        osc.type = "sine";
-        const t = c.currentTime + i * 0.085;
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.11, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
-        osc.connect(gain);
-        gain.connect(c.destination);
-        osc.start(t);
-        osc.stop(t + 0.45);
-      });
-    },
-  };
-}
+    "--n": Math.max(name.length + capitals * 0.4, 1),
+  } as React.CSSProperties;
+};
 
 const SAMPLE_NAMES = [
   "Aisyah Sofia Binti Ahmad",
@@ -184,9 +143,17 @@ export default function JomSpinApp() {
 
   const soundRef = useRef<ReturnType<typeof createSoundEngine> | null>(null);
   const spinTimerRef = useRef<number | null>(null);
+  const confettiTimersRef = useRef<number[]>([]);
+  const soundOnRef = useRef(true);
 
   useEffect(() => {
-    soundRef.current = createSoundEngine();
+    const sound = createSoundEngine();
+    soundRef.current = sound;
+    // Rendered after the loading screen so start-up stays quick
+    const warmUpTimer = window.setTimeout(
+      () => sound.warmUp(REEL_STEPS),
+      900
+    );
     const onFsChange = () => {
       setIsFullscreen(Boolean(document.fullscreenElement));
     };
@@ -200,6 +167,8 @@ export default function JomSpinApp() {
     document.addEventListener("fullscreenchange", onFsChange);
     document.addEventListener("contextmenu", onContextMenu);
     return () => {
+      window.clearTimeout(warmUpTimer);
+      sound.stop();
       document.removeEventListener("fullscreenchange", onFsChange);
       document.removeEventListener("contextmenu", onContextMenu);
     };
@@ -224,6 +193,12 @@ export default function JomSpinApp() {
       // ignore if blocked
     }
   };
+
+  // Muting takes effect straight away, even in the middle of a spin
+  useEffect(() => {
+    soundOnRef.current = state.settings.sound_enabled;
+    if (!state.settings.sound_enabled) soundRef.current?.stop();
+  }, [state.settings.sound_enabled]);
 
   const notify = useCallback((type: "ok" | "err", text: string) => {
     setToast({ type, text });
@@ -313,9 +288,13 @@ export default function JomSpinApp() {
       "#051329",
       "#FDF6EA",
     ];
+    // Keep the paper pieces in proportion on big projector screens
+    const size = Math.min(2.2, Math.max(1, window.innerHeight / 860));
     confetti({
-      particleCount: 95,
-      spread: 85,
+      particleCount: 130,
+      spread: 95,
+      startVelocity: 52,
+      scalar: size,
       origin: { y: 0.58 },
       colors,
       disableForReducedMotion: false,
@@ -325,6 +304,7 @@ export default function JomSpinApp() {
         particleCount: 60,
         angle: 60,
         spread: 65,
+        scalar: size,
         origin: { x: 0.05, y: 0.65 },
         colors,
         disableForReducedMotion: false,
@@ -333,11 +313,33 @@ export default function JomSpinApp() {
         particleCount: 60,
         angle: 120,
         spread: 65,
+        scalar: size,
         origin: { x: 0.95, y: 0.65 },
         colors,
         disableForReducedMotion: false,
       });
     }, 220);
+    // Follow-up cannons, in time with the pops in the winner sound
+    [
+      { at: 750, x: 0.8, y: 0.45 },
+      { at: 1350, x: 0.2, y: 0.42 },
+      { at: 1950, x: 0.78, y: 0.4 },
+      { at: 2550, x: 0.5, y: 0.45 },
+    ].forEach(({ at, x, y }) => {
+      confettiTimersRef.current.push(
+        window.setTimeout(() => {
+          confetti({
+            particleCount: 55,
+            spread: 110,
+            startVelocity: 32,
+            scalar: size,
+            origin: { x, y },
+            colors,
+            disableForReducedMotion: false,
+          });
+        }, at)
+      );
+    });
   }, []);
 
   // Execute Spin
@@ -356,6 +358,9 @@ export default function JomSpinApp() {
     try {
       setIsSpinning(true);
       setCurrentWinner(null);
+      soundRef.current?.stop();
+      confettiTimersRef.current.forEach((t) => window.clearTimeout(t));
+      confettiTimersRef.current = [];
 
       const res = await fetch(`${API_BASE}/api/spin`, { method: "POST" });
       const payload = await res.json();
@@ -372,32 +377,35 @@ export default function JomSpinApp() {
 
       let step = 0;
       // The winner is at items.length - 2 (index 47), and items.length - 1 (index 48) is the trailing bottom ghost row
-      const winnerIndex = Math.max(0, items.length - 2);
+      const winnerIndex = Math.max(1, items.length - 2);
+      const reelTimes = getReelTimes(winnerIndex);
+      const startedAt = performance.now();
+      // Each step aims for a fixed time on the clock, so the reel stops exactly
+      // on the final drum hit even when the computer is busy.
+      const waitFor = (nextStep: number) =>
+        Math.max(0, startedAt + reelTimes[nextStep - 1] * 1000 - performance.now());
+
+      if (soundOnRef.current) soundRef.current?.playSpin(winnerIndex);
 
       const advanceReel = () => {
         step += 1;
         setReelIndex(step);
 
-        const progress = winnerIndex > 0 ? step / winnerIndex : 1;
-        if (state.settings.sound_enabled) {
-          soundRef.current?.playTick(1 - progress * 0.55);
-        }
-
         if (step < winnerIndex) {
-          const delay = Math.round(35 + Math.pow(progress, 2.8) * 230);
-          spinTimerRef.current = window.setTimeout(advanceReel, delay);
+          spinTimerRef.current = window.setTimeout(
+            advanceReel,
+            waitFor(step + 1)
+          );
         } else {
           setCurrentWinner(spinData.winner);
           setState(spinData.state);
           setIsSpinning(false);
-          if (state.settings.sound_enabled) {
-            soundRef.current?.playWinFanfare();
-          }
+          if (soundOnRef.current) soundRef.current?.playWin();
           fireCelebrationConfetti();
         }
       };
 
-      spinTimerRef.current = window.setTimeout(advanceReel, 40);
+      spinTimerRef.current = window.setTimeout(advanceReel, waitFor(1));
     } catch {
       setIsSpinning(false);
       notify("err", "Network error while spinning.");
@@ -407,6 +415,7 @@ export default function JomSpinApp() {
   useEffect(() => {
     return () => {
       if (spinTimerRef.current) window.clearTimeout(spinTimerRef.current);
+      confettiTimersRef.current.forEach((t) => window.clearTimeout(t));
     };
   }, []);
 
@@ -672,7 +681,7 @@ export default function JomSpinApp() {
             initial={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 1.02 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center mint-grid-bg px-6"
+            className="ui-scale fixed inset-0 z-50 flex flex-col items-center justify-center mint-grid-bg px-6"
           >
             <div className="neo-morph-card max-w-md w-full p-8 flex flex-col items-center text-center">
               <motion.div
@@ -709,7 +718,7 @@ export default function JomSpinApp() {
 
       {/* 100% FULL-BLEED APPLICATION SHELL (EDGE-TO-EDGE LEFT AND RIGHT) */}
       <div
-        className="min-h-[100dvh] lg:h-[100dvh] lg:overflow-hidden w-full relative flex flex-col mint-grid-bg transition-all duration-300"
+        className="ui-scale app-shell w-full relative flex flex-col mint-grid-bg transition-all duration-300"
         style={
           resolvedWallpaperUrl
             ? {
@@ -747,7 +756,9 @@ export default function JomSpinApp() {
                 className="neo-morph-pill px-4 py-2.5 bg-[#FCC68A] text-[#2B180A] font-extrabold text-sm flex items-center gap-2 cursor-pointer"
               >
                 <ArrowLeft weight="bold" className="w-4 h-4" />
-                <span>Back to Spin</span>
+                <span className="whitespace-nowrap">
+                  Back<span className="hidden sm:inline"> to Spin</span>
+                </span>
               </button>
             )}
 
@@ -798,10 +809,12 @@ export default function JomSpinApp() {
         {activeView === "spin" && (
           <main className="flex-1 w-full px-6 lg:px-10 pb-6 pt-2 flex flex-col justify-between z-10 min-h-0">
             {/* Centered Main Stage: Event Title + Counter Cards + Slot Machine Card */}
-            <div className="flex-1 w-[88%] sm:w-[82%] lg:w-[76%] max-w-6xl mx-auto flex flex-col items-center justify-center gap-4 sm:gap-5 min-h-0">
+            <div className="flex-1 @container/stage w-[88%] sm:w-[82%] lg:w-[76%] max-w-6xl mx-auto flex flex-col items-center justify-center gap-4 sm:gap-5 min-h-0">
               {/* Editable Event Title — Positioned cleanly above the cards with balanced spacing */}
               <div className="w-full flex items-center justify-center text-center mb-5 sm:mb-7 lg:mb-8">
-                <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-[#5A3821] drop-shadow-[3px_3px_0px_rgba(43,24,10,0.18)] leading-none">
+                <h1
+                  style={nameLength((state.settings.event_title || "JomSpin").toUpperCase())}
+                  className="event-title font-black uppercase tracking-tight text-[#5A3821] drop-shadow-[3px_3px_0px_rgba(43,24,10,0.18)] leading-none">
                   {state.settings.event_title || "JomSpin"}
                 </h1>
               </div>
@@ -852,12 +865,12 @@ export default function JomSpinApp() {
                   <div className="pointer-events-none absolute inset-x-5 top-1/2 -translate-y-1/2 h-16 sm:h-20 rounded-2xl bg-[#FFFDF9]/95 border-3 border-[#2B180A] shadow-[0_4px_12px_rgba(43,24,10,0.08)]" />
 
                   {/* Top ghost row */}
-                  <div className="z-10 h-full w-full flex items-center justify-center text-base sm:text-lg font-bold text-[#6E4F37]/50 truncate px-10">
-                    {prevReelName || "\u00A0"}
+                  <div className="z-10 h-full w-full flex items-center justify-center text-base sm:text-lg font-bold text-[#6E4F37]/50 min-w-0 px-6 sm:px-10">
+                    <span className="truncate">{prevReelName || "\u00A0"}</span>
                   </div>
 
                   {/* Center Active Winner / Rolling Row */}
-                  <div className="z-10 h-16 sm:h-20 w-full flex items-center justify-center px-10 overflow-hidden">
+                  <div className="z-10 h-16 sm:h-20 w-full flex items-center justify-center px-6 sm:px-10 overflow-hidden">
                     <motion.div
                       key={isSpinning ? `spin-${reelIndex}` : `win-${activeReelName}`}
                       initial={{ y: isSpinning ? 16 : 8, opacity: isSpinning ? 0.7 : 0 }}
@@ -866,12 +879,13 @@ export default function JomSpinApp() {
                         duration: isSpinning ? 0.045 : 0.22,
                         ease: "easeOut",
                       }}
-                      className={`w-full h-full flex items-center justify-center text-center font-extrabold tracking-tight leading-none truncate ${
+                      style={nameLength(activeReelName)}
+                      className={`reel-name w-full text-center font-extrabold tracking-tight ${
                         currentWinner && !isSpinning
-                          ? "text-2xl sm:text-4xl lg:text-5xl text-[#5A3821]"
+                          ? "reel-name-lg text-[#5A3821]"
                           : isSpinning
-                          ? "text-2xl sm:text-3xl lg:text-4xl text-[#0072BC]"
-                          : "text-xl sm:text-3xl lg:text-4xl text-[#2B180A]"
+                          ? "text-[#0072BC]"
+                          : "text-[#2B180A]"
                       }`}
                     >
                       {activeReelName}
@@ -879,8 +893,8 @@ export default function JomSpinApp() {
                   </div>
 
                   {/* Bottom ghost row */}
-                  <div className="z-10 h-full w-full flex items-center justify-center text-base sm:text-lg font-bold text-[#6E4F37]/50 truncate px-10">
-                    {nextReelName || "\u00A0"}
+                  <div className="z-10 h-full w-full flex items-center justify-center text-base sm:text-lg font-bold text-[#6E4F37]/50 min-w-0 px-6 sm:px-10">
+                    <span className="truncate">{nextReelName || "\u00A0"}</span>
                   </div>
                 </div>
 
@@ -909,7 +923,7 @@ export default function JomSpinApp() {
                       type="button"
                       onClick={handleSpin}
                       disabled={isSpinning}
-                      className="neo-morph-btn-lg w-full sm:w-auto min-w-[280px] px-12 py-4 bg-gradient-to-r from-[#FCC68A] via-[#F4B36C] to-[#E59843] text-[#2B180A] text-xl sm:text-2xl font-black tracking-wide flex items-center justify-center gap-3 disabled:opacity-65 cursor-pointer"
+                      className="neo-morph-btn-lg w-full sm:w-auto sm:min-w-[280px] px-6 sm:px-12 py-4 bg-gradient-to-r from-[#FCC68A] via-[#F4B36C] to-[#E59843] text-[#2B180A] text-xl sm:text-2xl font-black tracking-wide flex items-center justify-center gap-3 disabled:opacity-65 cursor-pointer"
                     >
                       <Play weight="fill" className="w-6 h-6 text-[#5A3821]" />
                       <span>{isSpinning ? "SPINNING..." : "SPIN NOW"}</span>
@@ -920,12 +934,12 @@ export default function JomSpinApp() {
             </div>
 
             {/* Bottom Action Bar: Add Name (Bottom-Left) & Winners (Bottom-Right) */}
-            <div className="w-full mt-4 flex items-center justify-between gap-4">
+            <div className="w-full mt-4 flex items-center justify-between gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={() => setActiveView("names")}
                 disabled={isSpinning}
-                className="neo-morph-pill px-5 py-3 bg-[#FCC68A] text-[#2B180A] font-extrabold text-sm sm:text-base flex items-center gap-2.5 disabled:opacity-50 cursor-pointer"
+                className="neo-morph-pill px-3 sm:px-5 py-3 whitespace-nowrap bg-[#FCC68A] text-[#2B180A] font-extrabold text-[13px] sm:text-base flex items-center gap-1.5 sm:gap-2.5 disabled:opacity-50 cursor-pointer"
               >
                 <Users weight="bold" className="w-5 h-5 text-[#5A3821]" />
                 <span>Add Name</span>
@@ -937,7 +951,7 @@ export default function JomSpinApp() {
               <button
                 type="button"
                 onClick={() => setShowWinnersDrawer(true)}
-                className="neo-morph-pill px-5 py-3 bg-[#FFFDF9] text-[#2B180A] font-extrabold text-sm sm:text-base flex items-center gap-2.5 cursor-pointer"
+                className="neo-morph-pill px-3 sm:px-5 py-3 whitespace-nowrap bg-[#FFFDF9] text-[#2B180A] font-extrabold text-[13px] sm:text-base flex items-center gap-1.5 sm:gap-2.5 cursor-pointer"
                 title="Winners List"
               >
                 <Trophy weight="fill" className="w-5 h-5 text-[#E59843]" />
@@ -1272,7 +1286,7 @@ export default function JomSpinApp() {
                 initial={{ scale: 0.92, y: 12 }}
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.92, y: 12 }}
-                className="neo-morph-card max-w-xl w-full p-6 sm:p-7"
+                className="neo-morph-card max-w-xl w-full p-6 sm:p-7 max-h-[calc(96dvh/var(--ui,1))] overflow-y-auto"
               >
                 <div className="flex items-center justify-between pb-4 mb-5 border-b-2 border-[#2B180A]/15">
                   <div className="flex items-center gap-2.5">
@@ -1329,7 +1343,7 @@ export default function JomSpinApp() {
                         value={wallpaperInput}
                         onChange={(e) => setWallpaperInput(e.target.value)}
                         placeholder="Paste image URL or upload file..."
-                        className="flex-1 h-11 px-4 rounded-xl bg-[#FFFDF9] border-2 border-[#2B180A] text-xs font-bold text-[#2B180A] focus:outline-none focus:ring-2 focus:ring-[#E59843]"
+                        className="shrink-0 sm:shrink sm:flex-1 h-11 px-4 rounded-xl bg-[#FFFDF9] border-2 border-[#2B180A] text-xs font-bold text-[#2B180A] focus:outline-none focus:ring-2 focus:ring-[#E59843]"
                       />
 
                       <label className="neo-morph-pill h-11 px-4 bg-[#F5E5CC] hover:bg-[#FCC68A] text-[#2B180A] text-xs font-extrabold inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap cursor-pointer">
@@ -1363,7 +1377,7 @@ export default function JomSpinApp() {
                       Controls & Actions
                     </span>
 
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <button
                         type="button"
                         onClick={handleToggleSound}
@@ -1451,7 +1465,7 @@ export default function JomSpinApp() {
                 initial={{ scale: 0.92, y: 12 }}
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.92, y: 12 }}
-                className="neo-morph-card max-w-lg w-full p-6 max-h-[82vh] flex flex-col"
+                className="neo-morph-card max-w-lg w-full p-6 max-h-[calc(82vh/var(--ui,1))] flex flex-col"
               >
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
