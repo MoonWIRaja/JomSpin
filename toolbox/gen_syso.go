@@ -33,8 +33,8 @@ func main() {
 	}
 
 	vi := version.Info{}
-	vi.SetFileVersion("1.6.1.0")
-	vi.SetProductVersion("1.6.1.0")
+	vi.SetFileVersion("1.6.2.0")
+	vi.SetProductVersion("1.6.2.0")
 	_ = vi.Set(version.LangDefault, version.ProductName, "JomSpin")
 	_ = vi.Set(version.LangDefault, version.FileDescription, "JomSpin Lucky Draw Application")
 	_ = vi.Set(version.LangDefault, version.CompanyName, "JomSpin")

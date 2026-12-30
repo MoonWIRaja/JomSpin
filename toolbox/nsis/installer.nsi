@@ -19,8 +19,8 @@ ${StrLoc}
 
 !define MANUFACTURER "JomSpin"
 !define PRODUCTNAME "JomSpin"
-!define VERSION "1.6.1"
-!define VERSIONWITHBUILD "1.6.1.0"
+!define VERSION "1.6.2-SE"
+!define VERSIONWITHBUILD "1.6.2.0"
 !define HOMEPAGE ""
 !define INSTALLMODE "currentUser"
 !define LICENSE ""
@@ -32,10 +32,12 @@ ${StrLoc}
 !define MAINBINARYNAME "JomSpin"
 !define MAINBINARYSRCPATH "..\..\dist\JomSpin.exe"
 !define BUNDLEID "org.jomspin.desktop"
-!define COPYRIGHT "JomSpin Lucky Draw"
-!define OUTFILE "..\..\dist\JomSpin_1.6.1_x64-setup.exe"
+!define COPYRIGHT "JomSpin Lucky Draw (Special Edition)"
+!define OUTFILE "..\..\dist\JomSpin_SE_x64-setup.exe"
 !define ARCH "x64"
-!define ADDITIONALPLUGINSPATH "$%LOCALAPPDATA%\tauri\NSIS\Plugins\x86-unicode\additional"
+!ifndef ADDITIONALPLUGINSPATH
+  !define ADDITIONALPLUGINSPATH "$%LOCALAPPDATA%\tauri\NSIS\Plugins\x86-unicode\additional"
+!endif
 !define ALLOWDOWNGRADES "true"
 !define DISPLAYLANGUAGESELECTOR "false"
 !define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PRODUCTNAME}"

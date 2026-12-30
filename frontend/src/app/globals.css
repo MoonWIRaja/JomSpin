@@ -1,17 +1,26 @@
 @import "tailwindcss";
 
+/* Breakpoints follow the scaled layout width (set in layout.tsx), not the raw
+   screen width, so every screen gets the arrangement that fits it. */
+@custom-variant sm (html[data-sm] &);
+@custom-variant lg (html[data-lg] &);
+
 :root {
-  --bg-cream: #FDF6EA;
-  --bg-cream-card: #FFFBF4;
-  --amber-soft: #FCE1BF;
-  --amber-mid: #FCC68A;
-  --amber-bold: #E59843;
-  --brown-deep: #5A3821;
-  --brown-dark: #3B2313;
-  --navy-deep: #051329;
-  --blue-royal: #0072BC;
-  --ink: #2B180A;
-  --ink-muted: #6E4F37;
+  --bg-cream: #F6EFE2;
+  --bg-cream-card: #FCF7EB;
+  --paper-kraft: #EBD8BA;
+  --paper-tan: #D8B88C;
+  --amber-soft: #F3DEC0;
+  --amber-mid: #E6C18D;
+  --amber-bold: #C88A3B;
+  --brown-deep: #4A321F;
+  --brown-dark: #2C1B10;
+  --navy-passport: #102845;
+  --navy-deep: #09182B;
+  --crimson-airmail: #A63A2B;
+  --blue-royal: #1B4D7E;
+  --ink: #2B1B10;
+  --ink-muted: #6E5239;
 }
 
 * {
@@ -24,11 +33,15 @@ body {
   padding: 0;
   background-color: var(--bg-cream);
   color: var(--ink);
-  font-family: "Gotham", "Gotham HTF", "Gotham SSm A", "Gotham SSm B", var(--font-sans), "Montserrat", system-ui, -apple-system, sans-serif;
+  font-family: "Gotham", "Gotham HTF", var(--font-sans), "Montserrat", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   user-select: none;
   -webkit-user-select: none;
+}
+
+.font-journal {
+  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
 }
 
 input,
@@ -37,100 +50,618 @@ textarea {
   -webkit-user-select: text;
 }
 
-/* Neo-Brutalist + Soft Morphism Hybrid Surface Classes — Poster Warm Cream, Amber Gold, Espresso & Navy */
-.neo-morph-card {
-  background: linear-gradient(145deg, #FFFDF9 0%, #F7EAD6 100%);
-  border: 3px solid var(--ink);
-  border-radius: 22px;
-  box-shadow:
-    5px 5px 0px var(--ink),
-    inset 0 2px 3px rgba(255, 255, 255, 0.92),
-    inset 0 -3px 6px rgba(90, 56, 33, 0.12);
-}
+/* ============================================================================
+   SPECIAL EDITION: AROUND THE WORLD TRAVEL JOURNAL PAPER SURFACES
+   Crafted with crumpled parchment grain, stitched passport borders,
+   vintage luggage tag & postage ticket accents (No forced wallpaper image!)
+   ============================================================================ */
 
-.neo-morph-matcha {
-  background: linear-gradient(145deg, #FDD5A5 0%, #F4B36C 100%);
-  border: 3px solid var(--ink);
-  border-radius: 22px;
-  box-shadow:
-    5px 5px 0px var(--ink),
-    inset 0 2px 4px rgba(255, 255, 255, 0.68),
-    inset 0 -3px 6px rgba(43, 24, 10, 0.16);
-}
-
-.neo-morph-pink {
-  background: linear-gradient(145deg, #7A4E2F 0%, #5A3821 100%);
-  border: 3px solid var(--ink);
-  border-radius: 22px;
-  box-shadow:
-    5px 5px 0px var(--ink),
-    inset 0 2px 4px rgba(255, 255, 255, 0.25),
-    inset 0 -3px 6px rgba(5, 19, 41, 0.35);
-}
-
-.neo-morph-pill {
-  border: 2.5px solid var(--ink);
-  border-radius: 9999px;
-  box-shadow:
-    4px 4px 0px var(--ink),
-    inset 0 2px 2px rgba(255, 255, 255, 0.72);
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.neo-morph-pill:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow:
-    5px 5px 0px var(--ink),
-    inset 0 2px 3px rgba(255, 255, 255, 0.85);
-}
-
-.neo-morph-pill:active:not(:disabled) {
-  transform: translate(3px, 3px);
-  box-shadow:
-    1px 1px 0px var(--ink),
-    inset 0 1px 2px rgba(43, 24, 10, 0.15);
-}
-
-.neo-morph-btn-lg {
-  border: 3.5px solid var(--ink);
-  border-radius: 9999px;
-  box-shadow:
-    6px 6px 0px var(--ink),
-    inset 0 3px 5px rgba(255, 255, 255, 0.62),
-    inset 0 -4px 6px rgba(43, 24, 10, 0.2);
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.neo-morph-btn-lg:hover:not(:disabled) {
-  transform: translate(-2px, -2px);
-  box-shadow:
-    8px 8px 0px var(--ink),
-    inset 0 3px 5px rgba(255, 255, 255, 0.8);
-}
-
-.neo-morph-btn-lg:active:not(:disabled) {
-  transform: translate(4px, 4px);
-  box-shadow:
-    2px 2px 0px var(--ink),
-    inset 0 2px 4px rgba(43, 24, 10, 0.2);
-}
-
-.neo-morph-well {
-  background: linear-gradient(180deg, #F5E5CC 0%, #FFFDF9 50%, #F5E5CC 100%);
-  border: 3.5px solid var(--ink);
-  border-radius: 22px;
-  box-shadow:
-    inset 0 6px 14px rgba(43, 24, 10, 0.14),
-    inset 0 -6px 14px rgba(43, 24, 10, 0.1),
-    0 3px 0 rgba(255, 255, 255, 0.8);
-}
-
-/* Warm vintage parchment dot-grid & soft world-atlas glow when no custom wallpaper is set */
+/* Subtle neutral warm cream dot-grid canvas (keeps user wallpaper untouched) */
 .mint-grid-bg {
   background-color: var(--bg-cream);
   background-image:
-    radial-gradient(circle at 18% 22%, rgba(252, 198, 138, 0.38) 0%, transparent 45%),
-    radial-gradient(circle at 82% 78%, rgba(0, 114, 188, 0.14) 0%, transparent 45%),
-    radial-gradient(#D9BC96 1.15px, transparent 1.15px);
-  background-size: 100% 100%, 100% 100%, 26px 26px;
+    radial-gradient(circle at 16% 18%, rgba(216, 184, 140, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 84% 82%, rgba(16, 40, 69, 0.08) 0%, transparent 48%),
+    radial-gradient(rgba(110, 82, 57, 0.22) 1.15px, transparent 1.15px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
 }
+
+/* Journal Parchment Card — aged cream paper with subtle fiber lines & stitched inner frame */
+.neo-morph-card {
+  position: relative;
+  background-color: #FCF7EB;
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(216, 184, 140, 0.22) 0%, transparent 52%),
+    radial-gradient(circle at 88% 85%, rgba(184, 142, 92, 0.18) 0%, transparent 52%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 27px,
+      rgba(110, 82, 57, 0.06) 27px,
+      rgba(110, 82, 57, 0.06) 28px
+    ),
+    linear-gradient(155deg, #FFFDF7 0%, #F4E8D1 100%);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  box-shadow:
+    5px 5px 0px var(--ink),
+    0 0 0 1px rgba(255, 253, 247, 0.8) inset,
+    inset 0 0 24px rgba(138, 98, 54, 0.12);
+}
+
+.neo-morph-card::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(74, 50, 31, 0.28);
+  border-radius: 13px;
+  pointer-events: none;
+}
+
+/* Kraft Atlas Card (Used for REMAINING counter & warm travel highlights) */
+.neo-morph-matcha {
+  position: relative;
+  background-color: #ECCFA7;
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(255, 250, 240, 0.38) 0%, transparent 55%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(74, 50, 31, 0.03) 0px,
+      rgba(74, 50, 31, 0.03) 2px,
+      transparent 2px,
+      transparent 8px
+    ),
+    linear-gradient(145deg, #F3DAB8 0%, #DFB986 100%);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  box-shadow:
+    5px 5px 0px var(--ink),
+    inset 0 2px 3px rgba(255, 253, 247, 0.65),
+    inset 0 -3px 8px rgba(74, 50, 31, 0.16);
+}
+
+.neo-morph-matcha::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(43, 27, 16, 0.34);
+  border-radius: 13px;
+  pointer-events: none;
+}
+
+/* Deep Passport Navy & Gold Foil Card (Used for DRAWN OUT counter — matches the blue PASSPORT cover in reference) */
+.neo-morph-pink {
+  position: relative;
+  background-color: #102845;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(216, 184, 140, 0.16) 0%, transparent 55%),
+    linear-gradient(145deg, #17375E 0%, #0C2038 100%);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  box-shadow:
+    5px 5px 0px var(--ink),
+    inset 0 1px 2px rgba(243, 222, 192, 0.32),
+    inset 0 -3px 8px rgba(5, 12, 24, 0.45);
+}
+
+.neo-morph-pink::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(230, 193, 141, 0.42);
+  border-radius: 13px;
+  pointer-events: none;
+}
+
+/* Vintage Travel Ticket / Luggage Tag Pill Button */
+.neo-morph-pill {
+  position: relative;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow:
+    4px 4px 0px var(--ink),
+    inset 0 1.5px 0px rgba(255, 253, 247, 0.78),
+    inset 0 -2px 4px rgba(74, 50, 31, 0.12);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease;
+}
+
+.neo-morph-pill:hover:not(:disabled) {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow:
+    5.5px 5.5px 0px var(--ink),
+    inset 0 2px 2px rgba(255, 253, 247, 0.9);
+}
+
+.neo-morph-pill:active:not(:disabled) {
+  transform: translate(2.5px, 2.5px);
+  box-shadow:
+    1.5px 1.5px 0px var(--ink),
+    inset 0 1px 2px rgba(43, 27, 16, 0.18);
+}
+
+/* Large Boarding Pass / Airmail Dispatch Button (SPIN NOW) */
+.neo-morph-btn-lg {
+  position: relative;
+  border: 2px solid #6E5239;
+  border-radius: 12px 16px 11px 15px;
+  box-shadow:
+    0 2px 0 rgba(255, 253, 247, 0.9),
+    3px 4px 0 rgba(74, 50, 31, 0.45),
+    0 7px 12px rgba(43, 27, 16, 0.14),
+    inset 0 2px 4px rgba(255, 253, 247, 0.72),
+    inset 0 -3px 5px rgba(74, 50, 31, 0.14);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neo-morph-btn-lg::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed rgba(74, 50, 31, 0.42);
+  border-radius: 8px 12px 7px 11px;
+  pointer-events: none;
+}
+
+.neo-morph-btn-lg:hover:not(:disabled) {
+  transform: translateY(-2px) rotate(-0.35deg);
+  box-shadow:
+    0 2px 0 rgba(255, 253, 247, 0.9),
+    4px 6px 0 rgba(74, 50, 31, 0.42),
+    0 10px 16px rgba(43, 27, 16, 0.17),
+    inset 0 3px 5px rgba(255, 253, 247, 0.85);
+}
+
+.neo-morph-btn-lg:active:not(:disabled) {
+  transform: translate(1px, 1px) rotate(0.2deg);
+  box-shadow:
+    1px 2px 0 rgba(74, 50, 31, 0.4),
+    inset 0 2px 4px rgba(43, 27, 16, 0.22);
+}
+
+/* Slot Machine Journal Window Well — Aged World Map & Ledger Lines */
+.neo-morph-well {
+  position: relative;
+  background-color: #EFE2CA;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 56px,
+      rgba(110, 82, 57, 0.065) 56px,
+      rgba(110, 82, 57, 0.065) 57px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 36px,
+      rgba(110, 82, 57, 0.065) 36px,
+      rgba(110, 82, 57, 0.065) 37px
+    ),
+    linear-gradient(180deg, #E2CFAF 0%, #FAF3E3 30%, #FAF3E3 70%, #E2CFAF 100%);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 7px 16px rgba(43, 27, 16, 0.16),
+    inset 0 -7px 16px rgba(43, 27, 16, 0.12),
+    0 3px 0 rgba(255, 253, 247, 0.85);
+}
+
+/* Subtle Airmail Border Stripe Helper */
+.airmail-strip {
+  background: repeating-linear-gradient(
+    -45deg,
+    #A63A2B 0px,
+    #A63A2B 10px,
+    #FCF7EB 10px,
+    #FCF7EB 18px,
+    #102845 18px,
+    #102845 28px,
+    #FCF7EB 28px,
+    #FCF7EB 36px
+  );
+}
+
+/* Washi Tape Corner Accent */
+.washi-tape {
+  background: linear-gradient(90deg, rgba(235, 212, 175, 0.72), rgba(247, 233, 207, 0.86), rgba(235, 212, 175, 0.72));
+  border-left: 1.5px dotted rgba(74, 50, 31, 0.35);
+  border-right: 1.5px dotted rgba(74, 50, 31, 0.35);
+  box-shadow: 0 1px 3px rgba(43, 27, 16, 0.14);
+}
+
+/* Fine print grain gives the paper surfaces depth without raster textures. */
+.neo-morph-card,
+.neo-morph-matcha,
+.neo-morph-pink {
+  isolation: auto;
+}
+
+.neo-morph-card::after,
+.neo-morph-matcha::after,
+.neo-morph-pink::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+}
+
+.neo-morph-card {
+  box-shadow:
+    4px 5px 0 rgba(43, 27, 16, 0.82),
+    0 0 0 1px rgba(255, 253, 247, 0.75) inset,
+    inset 0 0 24px rgba(138, 98, 54, 0.12);
+}
+
+.neo-morph-pill:focus-visible,
+.neo-morph-btn-lg:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #A63A2B;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Layered keepsake paper and mounted travel prints, contained inside cards. */
+.neo-morph-card {
+  border: 1.5px solid #75583A;
+  border-radius: 8px 16px 9px 14px;
+  box-shadow:
+    2px 3px 0 #D8C19B,
+    5px 7px 0 rgba(74, 50, 31, 0.12),
+    0 0 0 1px rgba(255, 253, 247, 0.78) inset,
+    inset 0 0 24px rgba(138, 98, 54, 0.12);
+}
+
+.neo-morph-matcha,
+.neo-morph-pink {
+  border: 1.5px solid #75583A;
+  border-radius: 8px 16px 9px 14px;
+  box-shadow:
+    2px 3px 0 #C6A77D,
+    5px 7px 0 rgba(74, 50, 31, 0.14),
+    inset 0 1px 3px rgba(255, 253, 247, 0.48);
+}
+
+.neo-morph-card::before,
+.neo-morph-matcha::before,
+.neo-morph-pink::before {
+  inset: 5px;
+  border-radius: 6px 12px 7px 10px;
+}
+
+/* Ticket-edge controls retain their existing actions and keyboard targets. */
+.neo-morph-pill {
+  border: 1.5px solid #75583A;
+  border-radius: 9px 5px 9px 5px;
+  box-shadow:
+    2px 3px 0 #CDB48C,
+    inset 0 1.5px 0 rgba(255, 253, 247, 0.82),
+    inset 0 -2px 4px rgba(74, 50, 31, 0.1);
+}
+
+.neo-morph-pill::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed rgba(117, 88, 58, 0.34);
+  border-radius: 6px 3px 6px 3px;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.neo-morph-card > *,
+.neo-morph-matcha > *,
+.neo-morph-pink > * { position: relative; z-index: 1; }
+
+.neo-morph-pill:hover:not(:disabled) {
+  box-shadow:
+    3px 4px 0 #C4A579,
+    inset 0 2px 2px rgba(255, 253, 247, 0.9);
+}
+
+.neo-morph-pill:active:not(:disabled) {
+  box-shadow:
+    1px 1px 0 #C4A579,
+    inset 0 1px 2px rgba(43, 27, 16, 0.18);
+}
+
+.journal-photo-mat {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 9px;
+  width: 46px;
+  height: 36px;
+  padding: 2px;
+  background: #FFF9EA;
+  border: 1px solid #75583A;
+  box-shadow: 1px 2px 0 rgba(43, 27, 16, 0.3);
+  pointer-events: none;
+}
+
+.journal-photo-paris { transform: rotate(5deg); }
+.journal-photo-alps { transform: rotate(-4deg); }
+.journal-photo-tokyo { transform: rotate(3deg); }
+
+/* Notebook rules bring the journal treatment into fields where names are written. */
+.neo-morph-card input,
+.neo-morph-card textarea {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 25px,
+    rgba(117, 88, 58, 0.13) 26px,
+    transparent 27px
+  );
+  border-color: #9A7952;
+  border-radius: 5px 9px 5px 8px;
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+/* Full scrapbook pass: layered clippings, travel ephemera and notebook paper. */
+.mint-grid-bg {
+  background-color: #e7e5df;
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(255, 254, 249, .72), transparent 50%),
+    radial-gradient(ellipse at 84% 86%, rgba(138, 132, 118, .055), transparent 46%),
+    repeating-linear-gradient(3deg, rgba(92, 87, 77, .012) 0 1px, transparent 1px 8px);
+}
+
+.travel-journal-header {
+  position: relative;
+  margin: 12px auto 0;
+  width: calc(100% - 48px);
+  padding: 16px 22px 13px;
+  background: #fbf8f0;
+  border: 1px solid #c9c1b1;
+  box-shadow: 0 3px 11px rgba(62, 57, 47, .055);
+  transform: rotate(-.08deg);
+}
+
+.travel-journal-header::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed rgba(120, 111, 95, .20);
+  pointer-events: none;
+}
+
+.travel-journal-header > * { position: relative; z-index: 1; }
+
+.journal-title-scrap {
+  width: fit-content !important;
+  max-width: 100%;
+  padding: 10px 28px;
+  margin: 2px auto 1px;
+  background: #faf7ed;
+  border: 1px solid #d5cdbd;
+  box-shadow: 0 2px 7px rgba(66, 59, 47, .06);
+  transform: rotate(-.35deg);
+}
+
+.journal-title-scrap h1 { padding: 2px 0; }
+
+.journal-ticket {
+  background-color: #faf8f1 !important;
+  border: 1px solid #d1cabd !important;
+  border-radius: 2px !important;
+  box-shadow: 0 2px 7px rgba(58, 52, 43, .075) !important;
+}
+
+.journal-ticket-manifest { transform: rotate(-.8deg); }
+.journal-ticket-boarding { transform: rotate(.65deg); }
+.journal-ticket-stamped { transform: rotate(-.45deg); }
+
+.journal-ticket::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 9px;
+  border-left: 1px dashed rgba(95, 87, 73, .22);
+  background: radial-gradient(circle at 0 8px, #e9e4d8 0 2.5px, transparent 3px) left top / 7px 16px repeat-y;
+}
+
+.journal-ticket .journal-photo-mat {
+  top: 7px;
+  right: 12px;
+  width: 51px;
+  height: 39px;
+  padding: 3px 3px 7px;
+  background: #fffefa;
+  border: 1px solid #d1cabc;
+  box-shadow: 0 2px 6px rgba(58, 52, 43, .12);
+}
+
+.journal-page-card {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(119, 110, 95, .055) 31px 32px),
+    linear-gradient(135deg, #fffdf7, #f7f3e9) !important;
+  border: 1px solid #cbc5b9 !important;
+  border-radius: 2px 4px 2px 3px !important;
+  box-shadow: 0 5px 14px rgba(54, 49, 41, .10), inset 5px 0 0 rgba(161, 65, 49, .055) !important;
+  transform: rotate(.08deg);
+}
+
+.journal-page-card::before { inset: 9px 8px 9px 15px !important; border-radius: 2px !important; }
+
+.journal-reel-window {
+  border-radius: 3px !important;
+  border-width: 1px !important;
+  box-shadow: inset 0 0 0 4px #ebe6db, inset 0 0 0 5px rgba(110, 101, 84, .19), inset 0 4px 12px rgba(43, 27, 16, .055) !important;
+}
+
+.journal-reel-window > div:nth-last-of-type(2) {
+  border-radius: 2px !important;
+  border-style: dashed !important;
+  background: rgba(255, 251, 239, .94) !important;
+}
+
+.neo-morph-btn-lg,
+.neo-morph-pill {
+  border-radius: 3px 6px 3px 5px;
+  letter-spacing: .035em;
+}
+
+.neo-morph-btn-lg { transform: rotate(-.3deg); }
+.neo-morph-btn-lg:hover:not(:disabled) { transform: translateY(-2px) rotate(-.6deg); }
+.neo-morph-btn-lg:active:not(:disabled) { transform: translateY(1px) rotate(.15deg); }
+
+.neo-morph-pill::before { border-radius: 2px 4px 2px 4px; }
+
+.journal-paper-form,
+.journal-paper-stack {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 30px, rgba(119, 110, 95, .055) 30px 31px),
+    linear-gradient(140deg, #fffdf7, #f6f2e8) !important;
+  border: 1px solid #d0c9bd !important;
+  border-radius: 4px !important;
+  box-shadow: 0 4px 12px rgba(54, 49, 41, .085), inset 0 0 0 1px rgba(255, 255, 255, .68) !important;
+}
+
+.journal-paper-form { transform: rotate(-.12deg); }
+.journal-paper-stack { transform: rotate(.08deg); }
+.journal-guestbook { transform: rotate(-.04deg); }
+
+.journal-paper-form::after,
+.journal-paper-stack::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 52px;
+  height: 18px;
+  background: rgba(222, 214, 197, .5);
+  border-left: 1px dotted rgba(96, 88, 74, .2);
+  border-right: 1px dotted rgba(96, 88, 74, .2);
+  transform: rotate(1deg);
+  pointer-events: none;
+}
+
+.journal-bottom-actions .neo-morph-pill { background-color: #f7f4eb; }
+
+.journal-guestbook [class*="rounded-xl"][class*="border"] {
+  border-radius: 2px !important;
+  background-color: #fbf9f2 !important;
+  box-shadow: 0 2px 6px rgba(82, 74, 62, .075);
+  transform: rotate(-.05deg);
+}
+
+/* Desaturated book-paper palette; keep the scrapbook depth, lose the game UI weight. */
+.neo-morph-card,
+.neo-morph-matcha,
+.neo-morph-pink,
+.journal-page-card,
+.journal-paper-form,
+.journal-paper-stack {
+  background-color: #f8f6ef !important;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 29px, rgba(112, 105, 91, .045) 29px 30px),
+    linear-gradient(145deg, #fffdf7 0%, #f4f1e8 100%) !important;
+  border-color: #c9c5bb !important;
+  box-shadow: 0 3px 10px rgba(48, 44, 37, .075), inset 0 0 0 1px rgba(255, 255, 255, .65) !important;
+}
+
+.neo-morph-card::before,
+.neo-morph-matcha::before,
+.neo-morph-pink::before {
+  border-color: rgba(112, 105, 91, .22) !important;
+}
+
+.neo-morph-pill,
+.neo-morph-btn-lg {
+  border-color: #beb8a9 !important;
+  box-shadow: 0 2px 5px rgba(48, 44, 37, .09), inset 0 1px rgba(255, 255, 255, .8) !important;
+}
+
+.neo-morph-pill::before,
+.neo-morph-btn-lg::before { border-color: rgba(112, 105, 91, .22) !important; }
+
+.neo-morph-pill:hover:not(:disabled),
+.neo-morph-btn-lg:hover:not(:disabled) { box-shadow: 0 4px 9px rgba(48, 44, 37, .11) !important; }
+
+.neo-morph-matcha,
+.neo-morph-pink { color: #514d44; }
+
+.neo-morph-pink .text-\[\#FCF7EB\],
+.neo-morph-pink .text-\[\#E6C18D\],
+.neo-morph-pink .text-\[\#E6C18D\]\/85 { color: #5e584c !important; }
+
+.journal-ticket { background: #faf9f4 !important; }
+
+.journal-page-card { box-shadow: 0 5px 14px rgba(48, 44, 37, .085), inset 5px 0 0 rgba(161, 65, 49, .045) !important; }
+
+/* Handmade cut edges and quiet photograph mats replace thick cartoon borders. */
+.journal-ticket-manifest { clip-path: polygon(1% 0, 99% 1%, 100% 98%, 1% 100%); }
+.journal-ticket-boarding { clip-path: polygon(0 1%, 99% 0, 100% 99%, 1% 100%); }
+.journal-ticket-stamped { clip-path: polygon(1% 0, 100% 1%, 99% 100%, 0 99%); }
+
+.journal-photo-mat {
+  border-color: #c7c0b3 !important;
+  box-shadow: 0 2px 7px rgba(45, 41, 34, .13) !important;
+}
+
+html:not([data-lg]) .travel-journal-header { width: calc(100% - 24px); padding: 12px; }
+html:not([data-lg]) .journal-title-scrap { padding: 12px 18px 10px; }
+html:not([data-lg]) .journal-ticket .journal-photo-mat { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .journal-ticket, .journal-title-scrap, .journal-page-card,
+  .journal-paper-form, .journal-paper-stack { transform: none !important; }
+}
+
+html:not([data-lg]) .journal-photo-mat { display: none; }
+
+/* ============================================================================
+   ONE DESIGN, EVERY SCREEN
+   --ui is the scale chosen in layout.tsx. The whole page is enlarged or reduced
+   together, so it looks the same on a small laptop, a TV or a 4K projector.
+   ============================================================================ */
+.ui-scale { zoom: var(--ui, 1); }
+
+.app-shell { min-height: calc(100dvh / var(--ui, 1)); }
+
+html[data-fit] .app-shell {
+  height: calc(100dvh / var(--ui, 1));
+  overflow: hidden;
+}
+
+/* --n is the number of letters: long text shrinks to the space it has. */
+.event-title {
+  font-size: clamp(1.25rem, calc(92cqw / (var(--n) * 0.52)), 3rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+html[data-sm] .event-title { font-size: clamp(2rem, calc(92cqw / (var(--n) * 0.52)), 3.75rem); }
+html[data-lg] .event-title { font-size: clamp(2.25rem, calc(92cqw / (var(--n) * 0.52)), 4.5rem); }
+
+.journal-reel-window > div:has(> .reel-name) { container-type: inline-size; }
+
+.reel-name {
+  --size: 1.5rem;
+  /* Up to two balanced lines on a phone, one line on wider screens */
+  font-size: clamp(0.8rem, calc(100cqw / ((var(--n) / 2 + 4) * 0.54)), var(--size));
+  line-height: 1.08;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+html[data-sm] .reel-name { --size: 1.875rem; font-size: clamp(1.25rem, calc(100cqw / (var(--n) * 0.52)), var(--size)); }
+html[data-lg] .reel-name { --size: 2.25rem; }
+html[data-sm] .reel-name-lg { --size: 2.25rem; }
+html[data-lg] .reel-name-lg { --size: 3rem; }
